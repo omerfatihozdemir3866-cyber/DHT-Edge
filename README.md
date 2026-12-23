@@ -4,7 +4,7 @@
 
 Read DHT22 (AM2302) and DHT11 sensors on ESP32 without disabling interrupts. Each read says what went wrong if it fails. No other library is needed.
 
-> **Experimental.** The decoder is tested with simulated signals and the example compiles for ESP32, ESP32-S3 and Deneyap Kart v2. Not yet confirmed on a physical sensor; reports are welcome.
+> **Experimental.** The decoder is tested with simulated signals and the example compiles for ESP32, ESP32-S3 and Deneyap Kart v2. Confirmed with a physical DHT22 on Deneyap Kart v2 in a short test. DHT11 and other boards have not been tried yet; reports are welcome.
 
 ## Quick start
 
