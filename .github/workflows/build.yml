@@ -1,0 +1,50 @@
+name: Checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run the host tests
+        run: |
+          g++ -std=c++11 -Wall -Wextra -Werror -fsanitize=address,undefined -Itests -Isrc tests/test.cpp -o /tmp/test
+          /tmp/test
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: arduino/arduino-lint-action@v2
+        with:
+          project-type: library
+          compliance: specification
+          library-manager: submit
+
+  examples:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        board: ["esp32:esp32:esp32", "esp32:esp32:esp32s3", "esp32:esp32:deneyapkartv2"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install the core
+        run: |
+          case "${{ matrix.board }}" in
+            esp32:*)
+              arduino-cli config init
+              arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+              arduino-cli core update-index
+              arduino-cli core install esp32:esp32@3.3.6 ;;
+            *)
+              arduino-cli core update-index
+              arduino-cli core install arduino:avr ;;
+          esac
+      - name: Compile all examples
+        run: |
+          for sketch in examples/*; do
+            arduino-cli compile --warnings all --library . --fqbn "${{ matrix.board }}" "$sketch"
+          done
