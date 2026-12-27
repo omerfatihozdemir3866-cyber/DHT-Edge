@@ -4,7 +4,7 @@
 
 ESP32'de DHT22 (AM2302) ve DHT11 sensörlerini kesmeleri kapatmadan okur. Okuma başarısızsa nedenini söyler. Başka kütüphane gerekmez.
 
-> **Deneme aşamasında.** Çözücü benzetilmiş sinyallerle test edildi; örnek ESP32, ESP32-S3 ve Deneyap Kart v2 için derlendi. Deneyap Kart v2 ile gerçek DHT22'de kısa bir denemede çalıştı. DHT11 ve öteki kartlar henüz denenmedi; geri bildirim işe yarar.
+> **Gerçek donanımda denendi:** Deneyap Kart v2 (ESP32-S3) ile DHT22. Çözücü benzetilmiş sinyal testlerinden de geçiyor; örnek ESP32 ve ESP32-S3 için derleniyor. DHT11 şimdilik yalnız benzetimde denendi; geri bildirim işe yarar.
 
 ## Hızlı başlangıç
 
